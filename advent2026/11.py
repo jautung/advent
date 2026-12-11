@@ -84,9 +84,9 @@ def main2():
     # CHECK_BOUND_LOWER = -7409238 - 100000000 # still works here
     # CHECK_BOUND_LOWER = -7409238 - 927000000
     # CHECK_BOUND_UPPER = -7409238 - 926000000 # 492003 confirmed in the range [-927000000, -926000000)
-    CHECK_BOUND_LOWER = -7409238 - 0 # from [-926000000, 0), is all valid
-    CHECK_BOUND_UPPER = -7409238 + 500000 # from [0, 500000), is 2027 confirmed
-    print(492003 + 926000000 + 2027) # jk we are still missing another line somewhere probably sad
+    # CHECK_BOUND_LOWER = -7409238 - 0 # from [-926000000, 0), is all valid
+    # CHECK_BOUND_UPPER = -7409238 + 500000 # from [0, 500000), is 2027 confirmed
+    # print(492003 + 926000000 + 2027) # jk we are still missing another line somewhere probably sad
     # count = 0
     # for i in range(CHECK_BOUND_LOWER, CHECK_BOUND_UPPER):
     #     result = run_sim(data, i)
@@ -96,6 +96,13 @@ def main2():
     # print(count)
     # result = run_sim(data, -7409238)
     # print(result)
+    # https://docs.google.com/spreadsheets/d/1n1qQx8Dp61aA8FPawWlm8HRXDpMk4P2V6F4lk6XNxgU/edit?gid=2059787910#gid=2059787910
+    CHECK_BOUND_LOWER = -107000007409238 # ok I'm quite confident of these bounds, but this is huge, and there are randomly ones inside not 2026
+    CHECK_BOUND_UPPER = 60999992590762   # 
+    STEP = (CHECK_BOUND_UPPER - CHECK_BOUND_LOWER) // 10000
+    for i in range(CHECK_BOUND_LOWER, CHECK_BOUND_UPPER, STEP):
+        result = run_sim(data, i)
+        print(i, ",", result)
 
 def run_bifurcation(rules, start):
     upper, lower = start, start
@@ -117,5 +124,5 @@ def run_bifuc_rule(rule, upper, lower):
     return (max(cands), min(cands))
 
 if __name__ == '__main__':
-    main()
+    # main()
     main2()
